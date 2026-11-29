@@ -29379,6 +29379,12 @@
     controls.append("button").attr("type", "button").attr("aria-label", "Reset zoom").text("Reset").on("click", () => {
       svg.transition().duration(250).call(zoom.transform, identity2);
     });
+    const legend = root2.append("div").attr("class", "graph-legend").attr("aria-label", "Node types");
+    for (const [type2, color2] of Object.entries(typeColor)) {
+      const row = legend.append("div").attr("class", "graph-legend-row");
+      row.append("span").attr("class", "graph-legend-swatch").style("background", color2);
+      row.append("span").attr("class", "graph-legend-label").text(typeLabel[type2] ?? type2);
+    }
     const neighbors = neighborMap(data.links);
     const degreeOf = (id2) => neighbors.get(id2)?.size ?? 0;
     const cx = width / 2;
@@ -29556,7 +29562,7 @@
       node.y = cy + r * Math.sin(angle);
     });
   }
-  var fallbackWidth, fallbackHeight, typeColor;
+  var fallbackWidth, fallbackHeight, typeColor, typeLabel;
   var init_graph = __esm({
     "src/D3/graph.ts"() {
       "use strict";
@@ -29574,6 +29580,13 @@
         // Students
         C: "#7ee7fc"
         // CPC Execs
+      };
+      typeLabel = {
+        P: "Prof",
+        T: "TA",
+        M: "Peer Mentors",
+        S: "Students",
+        C: "CPC Execs"
       };
     }
   });

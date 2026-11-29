@@ -12,6 +12,14 @@ const typeColor: Record<string, string> = {
     C: '#7ee7fc', // CPC Execs
 };
 
+const typeLabel: Record<string, string> = {
+    P: 'Prof',
+    T: 'TA',
+    M: 'Peer Mentors',
+    S: 'Students',
+    C: 'CPC Execs',
+};
+
 export type GraphSimulation = d3.Simulation<GraphNode, GraphLink>;
 
 // Builds a force-directed graph from imported node/link data and draws it
@@ -88,6 +96,18 @@ export function createGraph(
         .on('click', () => {
             svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
         });
+
+    const legend = root.append('div').attr('class', 'graph-legend').attr('aria-label', 'Node types');
+
+    for (const [type, color] of Object.entries(typeColor)) {
+        const row = legend.append('div').attr('class', 'graph-legend-row');
+        row.append('span')
+            .attr('class', 'graph-legend-swatch')
+            .style('background', color);
+        row.append('span')
+            .attr('class', 'graph-legend-label')
+            .text(typeLabel[type] ?? type);
+    }
 
     const neighbors = neighborMap(data.links);
     const degreeOf = (id: string) => neighbors.get(id)?.size ?? 0;
