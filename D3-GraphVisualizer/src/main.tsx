@@ -76,8 +76,7 @@ function App() {
     return (
         <>
             <header className="site-header">
-                <p className="eyebrow">Social Graph</p>
-                <h1>Graph Visualizer</h1>
+                <h1 className="site-title">Fred the Frog's Graph Visualizer</h1>
                 <p className="lede">
                     Import a CSV of people and connections, then explore the
                     force-directed layout. Scroll to zoom, drag the canvas to

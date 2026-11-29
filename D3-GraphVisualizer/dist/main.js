@@ -24880,33 +24880,33 @@
     }
     function touchstarted(event, d) {
       if (!filter2.call(this, event, d)) return;
-      var touches = event.changedTouches, c2 = container.call(this, event, d), n = touches.length, i, gesture;
+      var touches2 = event.changedTouches, c2 = container.call(this, event, d), n = touches2.length, i, gesture;
       for (i = 0; i < n; ++i) {
-        if (gesture = beforestart(this, c2, event, d, touches[i].identifier, touches[i])) {
+        if (gesture = beforestart(this, c2, event, d, touches2[i].identifier, touches2[i])) {
           nopropagation(event);
-          gesture("start", event, touches[i]);
+          gesture("start", event, touches2[i]);
         }
       }
     }
     function touchmoved(event) {
-      var touches = event.changedTouches, n = touches.length, i, gesture;
+      var touches2 = event.changedTouches, n = touches2.length, i, gesture;
       for (i = 0; i < n; ++i) {
-        if (gesture = gestures[touches[i].identifier]) {
+        if (gesture = gestures[touches2[i].identifier]) {
           noevent_default(event);
-          gesture("drag", event, touches[i]);
+          gesture("drag", event, touches2[i]);
         }
       }
     }
     function touchended(event) {
-      var touches = event.changedTouches, n = touches.length, i, gesture;
+      var touches2 = event.changedTouches, n = touches2.length, i, gesture;
       if (touchending) clearTimeout(touchending);
       touchending = setTimeout(function() {
         touchending = null;
       }, 500);
       for (i = 0; i < n; ++i) {
-        if (gesture = gestures[touches[i].identifier]) {
+        if (gesture = gestures[touches2[i].identifier]) {
           nopropagation(event);
-          gesture("end", event, touches[i]);
+          gesture("end", event, touches2[i]);
         }
       }
     }
@@ -27649,6 +27649,78 @@
     }
   });
 
+  // node_modules/d3-force/src/x.js
+  function x_default2(x3) {
+    var strength = constant_default5(0.1), nodes, strengths, xz;
+    if (typeof x3 !== "function") x3 = constant_default5(x3 == null ? 0 : +x3);
+    function force(alpha) {
+      for (var i = 0, n = nodes.length, node; i < n; ++i) {
+        node = nodes[i], node.vx += (xz[i] - node.x) * strengths[i] * alpha;
+      }
+    }
+    function initialize() {
+      if (!nodes) return;
+      var i, n = nodes.length;
+      strengths = new Array(n);
+      xz = new Array(n);
+      for (i = 0; i < n; ++i) {
+        strengths[i] = isNaN(xz[i] = +x3(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
+      }
+    }
+    force.initialize = function(_) {
+      nodes = _;
+      initialize();
+    };
+    force.strength = function(_) {
+      return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default5(+_), initialize(), force) : strength;
+    };
+    force.x = function(_) {
+      return arguments.length ? (x3 = typeof _ === "function" ? _ : constant_default5(+_), initialize(), force) : x3;
+    };
+    return force;
+  }
+  var init_x2 = __esm({
+    "node_modules/d3-force/src/x.js"() {
+      init_constant5();
+    }
+  });
+
+  // node_modules/d3-force/src/y.js
+  function y_default2(y3) {
+    var strength = constant_default5(0.1), nodes, strengths, yz;
+    if (typeof y3 !== "function") y3 = constant_default5(y3 == null ? 0 : +y3);
+    function force(alpha) {
+      for (var i = 0, n = nodes.length, node; i < n; ++i) {
+        node = nodes[i], node.vy += (yz[i] - node.y) * strengths[i] * alpha;
+      }
+    }
+    function initialize() {
+      if (!nodes) return;
+      var i, n = nodes.length;
+      strengths = new Array(n);
+      yz = new Array(n);
+      for (i = 0; i < n; ++i) {
+        strengths[i] = isNaN(yz[i] = +y3(nodes[i], i, nodes)) ? 0 : +strength(nodes[i], i, nodes);
+      }
+    }
+    force.initialize = function(_) {
+      nodes = _;
+      initialize();
+    };
+    force.strength = function(_) {
+      return arguments.length ? (strength = typeof _ === "function" ? _ : constant_default5(+_), initialize(), force) : strength;
+    };
+    force.y = function(_) {
+      return arguments.length ? (y3 = typeof _ === "function" ? _ : constant_default5(+_), initialize(), force) : y3;
+    };
+    return force;
+  }
+  var init_y2 = __esm({
+    "node_modules/d3-force/src/y.js"() {
+      init_constant5();
+    }
+  });
+
   // node_modules/d3-force/src/index.js
   var init_src19 = __esm({
     "node_modules/d3-force/src/index.js"() {
@@ -27657,6 +27729,8 @@
       init_link();
       init_manyBody();
       init_simulation();
+      init_x2();
+      init_y2();
     }
   });
 
@@ -29116,10 +29190,10 @@
     }
     function touchstarted(event, ...args) {
       if (!filter2.apply(this, arguments)) return;
-      var touches = event.touches, n = touches.length, g = gesture(this, args, event.changedTouches.length === n).event(event), started, i, t, p;
+      var touches2 = event.touches, n = touches2.length, g = gesture(this, args, event.changedTouches.length === n).event(event), started, i, t, p;
       nopropagation3(event);
       for (i = 0; i < n; ++i) {
-        t = touches[i], p = pointer_default(t, this);
+        t = touches2[i], p = pointer_default(t, this);
         p = [p, this.__zoom.invert(p), t.identifier];
         if (!g.touch0) g.touch0 = p, started = true, g.taps = 1 + !!touchstarting;
         else if (!g.touch1 && g.touch0[2] !== p[2]) g.touch1 = p, g.taps = 0;
@@ -29135,10 +29209,10 @@
     }
     function touchmoved(event, ...args) {
       if (!this.__zooming) return;
-      var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t, p, l;
+      var g = gesture(this, args).event(event), touches2 = event.changedTouches, n = touches2.length, i, t, p, l;
       noevent_default3(event);
       for (i = 0; i < n; ++i) {
-        t = touches[i], p = pointer_default(t, this);
+        t = touches2[i], p = pointer_default(t, this);
         if (g.touch0 && g.touch0[2] === t.identifier) g.touch0[0] = p;
         else if (g.touch1 && g.touch1[2] === t.identifier) g.touch1[0] = p;
       }
@@ -29154,14 +29228,14 @@
     }
     function touchended(event, ...args) {
       if (!this.__zooming) return;
-      var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t;
+      var g = gesture(this, args).event(event), touches2 = event.changedTouches, n = touches2.length, i, t;
       nopropagation3(event);
       if (touchending) clearTimeout(touchending);
       touchending = setTimeout(function() {
         touchending = null;
       }, touchDelay);
       for (i = 0; i < n; ++i) {
-        t = touches[i];
+        t = touches2[i];
         if (g.touch0 && g.touch0[2] === t.identifier) delete g.touch0;
         else if (g.touch1 && g.touch1[2] === t.identifier) delete g.touch1;
       }
@@ -29305,19 +29379,121 @@
     controls.append("button").attr("type", "button").attr("aria-label", "Reset zoom").text("Reset").on("click", () => {
       svg.transition().duration(250).call(zoom.transform, identity2);
     });
-    const simulation = simulation_default(data.nodes).force(
+    const neighbors = neighborMap(data.links);
+    const degreeOf = (id2) => neighbors.get(id2)?.size ?? 0;
+    const cx = width / 2;
+    const cy = height / 2;
+    const cloudRadius = Math.min(width, height) * 0.42;
+    const large = data.nodes.length > 200;
+    scatterInDisk(data.nodes, cx, cy, cloudRadius);
+    const nodeRadius = (node2) => {
+      const degree = degreeOf(node2.id);
+      if (degree === 0) {
+        return 3;
+      }
+      return 3.5 + Math.min(degree, 12) * 0.45;
+    };
+    const simulation = simulation_default(data.nodes).alphaDecay(large ? 0.06 : 0.04).velocityDecay(0.4).force(
       "link",
-      link_default(data.links).id((node2) => node2.id).distance(120)
-    ).force("charge", manyBody_default().strength(-220)).force("center", center_default(width / 2, height / 2)).force("collide", collide_default(28));
-    const link = zoomLayer.append("g").attr("stroke", "#b4534a").attr("stroke-width", 2).selectAll("line").data(data.links).join("line");
-    const node = zoomLayer.append("g").selectAll("g").data(data.nodes).join("g").attr("cursor", "grab");
-    node.append("circle").attr("r", 18).attr("fill", (d) => typeColor[d.type ?? ""] ?? "#2f5d9f");
-    node.append("text").text((d) => d.id).attr("text-anchor", "middle").attr("y", 32).attr("fill", "#1c1917").attr("font-size", 12).attr("font-family", "ui-sans-serif, system-ui, sans-serif");
+      link_default(data.links).id((node2) => node2.id).distance((link2) => {
+        const hubDegree = Math.max(
+          degreeOf(endpointId(link2.source)),
+          degreeOf(endpointId(link2.target))
+        );
+        return 36 + 16 * Math.min(hubDegree, 8);
+      }).strength(0.3)
+    ).force(
+      "charge",
+      manyBody_default().theta(1.1).strength((node2) => {
+        const degree = degreeOf(node2.id);
+        if (degree === 0) {
+          return -6;
+        }
+        return -90 - 40 * degree;
+      }).distanceMax(cloudRadius * 1.4)
+    ).force("center", center_default(cx, cy)).force("x", x_default2(cx).strength(0.04)).force("y", y_default2(cy).strength(0.04)).force(
+      "collide",
+      collide_default().radius((node2) => {
+        const degree = degreeOf(node2.id);
+        return degree === 0 ? nodeRadius(node2) + 1 : nodeRadius(node2) + 4;
+      }).strength(0.7).iterations(1)
+    );
+    simulation.stop();
+    for (let i = 0; i < (large ? 180 : 80); i += 1) {
+      simulation.tick();
+    }
+    const link = zoomLayer.append("g").attr("class", "links").attr("stroke", "#6b7280").attr("stroke-opacity", 0.28).attr("stroke-width", 0.9).attr("pointer-events", "none").selectAll("line").data(data.links).join("line");
+    const node = zoomLayer.append("g").attr("class", "nodes").selectAll("g").data(data.nodes).join("g").attr("cursor", "pointer");
+    node.append("circle").attr("r", nodeRadius).attr("fill", (d) => typeColor[d.type ?? ""] ?? "#2f5d9f");
+    node.append("text").text((d) => d.id).attr("class", "node-label").attr("text-anchor", "middle").attr("y", (d) => nodeRadius(d) + 10).attr("fill", "#1c1917").attr("font-size", 10).attr("font-family", "ui-sans-serif, system-ui, sans-serif").attr("pointer-events", "none");
+    const linkNodes = link.nodes();
+    const nodeNodes = node.nodes();
+    let hoveredId = null;
+    const clearHighlight = () => {
+      if (!hoveredId) {
+        return;
+      }
+      for (const el of nodeNodes) {
+        el.classList.remove("highlighted");
+      }
+      for (const el of linkNodes) {
+        el.classList.remove("highlighted");
+      }
+      hoveredId = null;
+    };
+    node.on("mouseenter", (_event, hovered) => {
+      clearHighlight();
+      hoveredId = hovered.id;
+      const connected = neighbors.get(hovered.id) ?? /* @__PURE__ */ new Set();
+      data.nodes.forEach((d, index2) => {
+        if (d.id === hovered.id || connected.has(d.id)) {
+          nodeNodes[index2]?.classList.add("highlighted");
+        }
+      });
+      data.links.forEach((d, index2) => {
+        if (touches(d, hovered.id)) {
+          linkNodes[index2]?.classList.add("highlighted");
+        }
+      });
+    }).on("mouseleave", clearHighlight);
+    const paint = () => {
+      for (let i = 0; i < data.links.length; i += 1) {
+        const d = data.links[i];
+        const el = linkNodes[i];
+        if (!d || !el) {
+          continue;
+        }
+        el.setAttribute("x1", String(coord(d.source, "x")));
+        el.setAttribute("y1", String(coord(d.source, "y")));
+        el.setAttribute("x2", String(coord(d.target, "x")));
+        el.setAttribute("y2", String(coord(d.target, "y")));
+      }
+      for (let i = 0; i < data.nodes.length; i += 1) {
+        const d = data.nodes[i];
+        const el = nodeNodes[i];
+        if (!d || !el) {
+          continue;
+        }
+        el.setAttribute("transform", `translate(${d.x ?? 0},${d.y ?? 0})`);
+      }
+    };
+    const freeze = () => {
+      for (const graphNode of data.nodes) {
+        graphNode.vx = 0;
+        graphNode.vy = 0;
+      }
+      simulation.stop();
+      paint();
+    };
+    paint();
+    simulation.on("tick", paint);
+    simulation.on("end", freeze);
+    freeze();
     node.call(
       drag_default().on("start", (event, d) => {
         event.sourceEvent.stopPropagation();
         if (!event.active) {
-          simulation.alphaTarget(0.3).restart();
+          simulation.alphaDecay(large ? 0.06 : 0.04).alphaTarget(0.25).restart();
         }
         d.fx = d.x;
         d.fy = d.y;
@@ -29325,17 +29501,13 @@
         d.fx = event.x;
         d.fy = event.y;
       }).on("end", (event, d) => {
-        if (!event.active) {
-          simulation.alphaTarget(0);
-        }
         d.fx = null;
         d.fy = null;
+        if (!event.active) {
+          simulation.alphaTarget(0).alphaDecay(0.12);
+        }
       })
     );
-    simulation.on("tick", () => {
-      link.attr("x1", (d) => coord(d.source, "x")).attr("y1", (d) => coord(d.source, "y")).attr("x2", (d) => coord(d.target, "x")).attr("y2", (d) => coord(d.target, "y"));
-      node.attr("transform", (d) => `translate(${d.x ?? 0},${d.y ?? 0})`);
-    });
     return simulation;
   }
   function clearGraph(container = "#graph") {
@@ -29353,6 +29525,36 @@
   }
   function coord(endpoint, axis) {
     return typeof endpoint === "object" ? endpoint[axis] ?? 0 : 0;
+  }
+  function endpointId(endpoint) {
+    return typeof endpoint === "object" ? endpoint.id : String(endpoint);
+  }
+  function touches(link, nodeId) {
+    return endpointId(link.source) === nodeId || endpointId(link.target) === nodeId;
+  }
+  function neighborMap(links) {
+    const neighbors = /* @__PURE__ */ new Map();
+    const remember = (a2, b) => {
+      if (!neighbors.has(a2)) {
+        neighbors.set(a2, /* @__PURE__ */ new Set());
+      }
+      neighbors.get(a2).add(b);
+    };
+    for (const link of links) {
+      const source = endpointId(link.source);
+      const target = endpointId(link.target);
+      remember(source, target);
+      remember(target, source);
+    }
+    return neighbors;
+  }
+  function scatterInDisk(nodes, cx, cy, radius) {
+    nodes.forEach((node, index2) => {
+      const angle = 2 * Math.PI * index2 / Math.max(nodes.length, 1) + Math.random() * 0.4;
+      const r = radius * Math.sqrt(Math.random());
+      node.x = cx + r * Math.cos(angle);
+      node.y = cy + r * Math.sin(angle);
+    });
   }
   var fallbackWidth, fallbackHeight, typeColor;
   var init_graph = __esm({
@@ -29575,7 +29777,7 @@
             simulation.current?.stop();
           };
         }, []);
-        return /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("header", { className: "site-header" }, /* @__PURE__ */ import_react2.default.createElement("p", { className: "eyebrow" }, "Social Graph"), /* @__PURE__ */ import_react2.default.createElement("h1", null, "Graph Visualizer"), /* @__PURE__ */ import_react2.default.createElement("p", { className: "lede" }, "Import a CSV of people and connections, then explore the force-directed layout. Scroll to zoom, drag the canvas to pan, or use the controls on the graph.")), /* @__PURE__ */ import_react2.default.createElement("main", null, /* @__PURE__ */ import_react2.default.createElement("div", { className: "toolbar" }, /* @__PURE__ */ import_react2.default.createElement(ImportButton, { onFile: handleImport }), /* @__PURE__ */ import_react2.default.createElement(ClearButton, { onClear: handleClear }), /* @__PURE__ */ import_react2.default.createElement("p", { className: "status" }, status)), /* @__PURE__ */ import_react2.default.createElement("section", { className: "stage", "aria-label": "Graph" }, /* @__PURE__ */ import_react2.default.createElement("div", { id: "graph", ref: graphElement }))));
+        return /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("header", { className: "site-header" }, /* @__PURE__ */ import_react2.default.createElement("h1", { className: "site-title" }, "Fred the Frog's Graph Visualizer"), /* @__PURE__ */ import_react2.default.createElement("p", { className: "lede" }, "Import a CSV of people and connections, then explore the force-directed layout. Scroll to zoom, drag the canvas to pan, or use the controls on the graph.")), /* @__PURE__ */ import_react2.default.createElement("main", null, /* @__PURE__ */ import_react2.default.createElement("div", { className: "toolbar" }, /* @__PURE__ */ import_react2.default.createElement(ImportButton, { onFile: handleImport }), /* @__PURE__ */ import_react2.default.createElement(ClearButton, { onClear: handleClear }), /* @__PURE__ */ import_react2.default.createElement("p", { className: "status" }, status)), /* @__PURE__ */ import_react2.default.createElement("section", { className: "stage", "aria-label": "Graph" }, /* @__PURE__ */ import_react2.default.createElement("div", { id: "graph", ref: graphElement }))));
       }
       var root2 = document.getElementById("root");
       if (root2) {

@@ -124,3 +124,14 @@ button:hover {
     font-size: 1.05rem;
     line-height: 1;
 }
+
+#graph .links line.highlighted {
+    stroke: #8f2f28;
+    stroke-opacity: 1;
+    stroke-width: 2.4;
+}
+
+#graph .nodes g.highlighted circle {
+    stroke: #8f2f28;
+    stroke-width: 1.5;
+}
